@@ -28,17 +28,17 @@ A user joins a privileged group. Five minutes later, the membership list looks n
 ### Recently updated on [RaccoonWare](https://raccoonwa.re/)
 
 <!-- rw:start -->
-- [Credential Exposure in Backups](https://raccoonwa.re/Redteaming/methodology/backup-credential-exposure/)
-- [Runtime Data Manipulation](https://raccoonwa.re/Redteaming/methodology/runtime-data-integrity/)
-- [Active Directory Integrated DNS](https://raccoonwa.re/Redteaming/active-directory/ad-integrated-dns/)
+- <a href="https://raccoonwa.re/Redteaming/methodology/backup-credential-exposure/">Credential Exposure in Backups</a>
+- <a href="https://raccoonwa.re/Redteaming/methodology/runtime-data-integrity/">Runtime Data Manipulation</a>
+- <a href="https://raccoonwa.re/Redteaming/active-directory/ad-adds-group-policy-objects/">Active Directory - Group Policy Objects</a>
 <!-- rw:end -->
 
 ### Latest posts from [Der Benji](https://benjitrapp.github.io/)
 
 <!-- benji:start -->
-- [Raccoon's Den — Building a Peer-to-Peer C2 Without a Team Server](https://benjitrapp.github.io/raccoons-den/)
-- [ViperTunnel — Measuring detections for a reverse SOCKS tunnel](https://benjitrapp.github.io/vipertunnel-reverse-socks/)
-- [TrashPandaPaws — A Raspberry Pi Red Team Network Implant](https://benjitrapp.github.io/trashpandapaws-network-implant/)
+- <a href="https://benjitrapp.github.io/raccoons-den/">Raccoon's Den - Building a Peer-to-Peer C2 Without a Team Server</a>
+- <a href="https://benjitrapp.github.io/cultures/2026-12-06-raa-score/">Relative Attacker Attractiveness: Ranking Your Targets Like an Attacker</a>
+- <a href="https://benjitrapp.github.io/vipertunnel-reverse-socks/">ViperTunnel: Rebuilding a Ransomware Affiliate's Reverse SOCKS Tunnel to Measure Detections</a>
 <!-- benji:end -->
 
 ### Contribute
