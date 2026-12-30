@@ -1,0 +1,130 @@
+name: Refresh reading lists
+on:
+  schedule:
+    - cron: '23 5,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reading.yml']
+
+permissions:
+  contents: write
+concurrency:
+  group: profile-reading-lists
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'the-RaccoonWare/.github'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Read public sources without credentials
+        shell: python
+        run: |
+          import html, json, re, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import quote, urlsplit, unquote
+          from urllib.request import urlopen
+
+          def fetch(url):
+              with urlopen(url, timeout=30) as f:
+                  return f.read(32 * 1024 * 1024).decode("utf-8-sig")
+
+          def benji():
+              home = "https://benjitrapp.github.io"
+              try:
+                  # Some Jekyll feeds use an old hostname. Keep only the post path.
+                  body = fetch(home + "/feed.xml").lstrip()
+                  items = ET.fromstring(body).findall("./channel/item")
+                  if len(items) < 3:
+                      raise ValueError("Incomplete feed")
+                  posts = [(e.findtext("link"), e.findtext("title")) for e in items]
+              except Exception:
+                  print("RSS unavailable, using the published article list")
+                  posts = re.findall(r'<article\b[^>]*>\s*<h1>\s*<a href="([^"]+)">(.*?)</a>',
+                                     fetch(home + "/"), re.S)
+              for url, title in posts:
+                  path = urlsplit(url).path
+                  if path.startswith("/") and path.strip("/") and title:
+                      yield home + quote(unquote(path)), html.unescape(title)
+
+          def git(*args):
+              return subprocess.check_output(["git", "-C", "blog", *args], text=True)
+
+          def raccoonware():
+              # The sitemap dates reflect site builds. Rank articles by source commits.
+              subprocess.run(["git", "clone", "-q", "--no-checkout", "--depth=100",
+                              "--branch=main", "https://github.com/the-RaccoonWare/maldev-blog.git",
+                              "blog"], check=True)
+              git("fetch", "-q", "--depth=1", "origin", "gh-pages")
+              pages = git("ls-tree", "-r", "--name-only", "FETCH_HEAD").splitlines()
+              notes = {Path(p).parent.name:p for p in pages if p.endswith("/index.html")}
+              history = git("log", "--name-only", "--format=", "HEAD", "--",
+                            "docs", "field-notes/sections")
+              for source in dict.fromkeys(history.splitlines()):
+                  if not source.endswith(".md") or Path(source).stem.lower() in (
+                          "index", "readme", "disclaimer", "field-notes"):
+                      continue
+                  page = (notes.get(Path(source).stem) if source.startswith("field-notes/")
+                          else source[5:-3] + "/index.html")
+                  if page not in pages:
+                      continue
+                  doc = git("show", "FETCH_HEAD:" + page)
+                  match = re.search(r"<title>(.*?)</title>", doc, re.S)
+                  if match:
+                      title = html.unescape(match[1].strip()).removesuffix(" - RaccoonWare")
+                      yield "https://raccoonwa.re/" + quote(page[:-10]), title
+
+          lists = {}
+          for key, source in [("rw", raccoonware), ("benji", benji)]:
+              try:
+                  links = {}
+                  for url, title in source():
+                      title = " ".join(re.sub("<[^>]*>", "", title).split())
+                      if not title or not url.isascii():
+                          continue
+                      links[url] = html.escape(title, quote=False)
+                      if len(links) == 3:
+                          lists[key] = "\n".join(f'- <a href="{u}">{t}</a>' for u,t in links.items())
+                          break
+              except Exception as exc:
+                  print(key, type(exc).__name__)
+              if key not in lists:
+                  print(f"::warning::Keeping previous {key} links because the source was incomplete")
+          Path("links.json").write_text(json.dumps(lists))
+
+      - name: Update only the marked sections if their links changed
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64, json, os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def contents(payload=None):
+              url = "https://api.github.com/repos/the-RaccoonWare/.github/contents/profile/README.md"
+              headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                         "Content-Type": "application/json"}
+              data = json.dumps(payload).encode() if payload else None
+              with urlopen(Request(url, data, headers, method="PUT" if data else "GET"), timeout=30) as f:
+                  return json.load(f)
+
+          lists = json.loads(Path("links.json").read_text())
+          file = contents()
+          original = body = base64.b64decode(file["content"]).decode()
+          for key in ("rw", "benji"):
+              start, end = f"<!-- {key}:start -->", f"<!-- {key}:end -->"
+              if body.count(start) != 1 or body.count(end) != 1 or body.index(start) >= body.index(end):
+                  raise ValueError(f"Check {key} profile markers")
+              if key in lists:
+                  body = body.split(start)[0] + start + "\n" + lists[key] + "\n" + end + body.split(end)[1]
+          if body != original:
+              contents({"branch":"main", "sha":file["sha"], "message":"Refresh published reading lists",
+                        "content":base64.b64encode(body.encode()).decode()})
+              print("Profile refreshed")
+          else:
+              print("No changes")
+          if len(lists) != 2:
+              raise SystemExit("Check unavailable source in previous step")
