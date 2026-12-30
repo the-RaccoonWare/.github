@@ -21,6 +21,30 @@
   <a href="https://benjitrapp.github.io/defenses/2026-06-23-pe-elf-headers/">Inside PE &amp; ELF headers</a>
 </p>
 
+### Try a field note
+
+A user joins a privileged group. Five minutes later, the membership list looks normal again. **Who added the account, and who removed it?** [Follow the events](https://raccoonwa.re/Redteaming/active-directory/ad-adds-groups/#privileged-group-membership-changes) or [replay the synthetic logs](https://raccoonwa.re/field-notes/#replay-the-samples) and compare your timeline.
+
+### Recently updated on [RaccoonWare](https://raccoonwa.re/)
+
+<!-- rw:start -->
+- [Credential Exposure in Backups](https://raccoonwa.re/Redteaming/methodology/backup-credential-exposure/)
+- [Runtime Data Manipulation](https://raccoonwa.re/Redteaming/methodology/runtime-data-integrity/)
+- [Active Directory Integrated DNS](https://raccoonwa.re/Redteaming/active-directory/ad-integrated-dns/)
+<!-- rw:end -->
+
+### Latest posts from [Der Benji](https://benjitrapp.github.io/)
+
+<!-- benji:start -->
+- [Raccoon's Den — Building a Peer-to-Peer C2 Without a Team Server](https://benjitrapp.github.io/raccoons-den/)
+- [ViperTunnel — Measuring detections for a reverse SOCKS tunnel](https://benjitrapp.github.io/vipertunnel-reverse-socks/)
+- [TrashPandaPaws — A Raspberry Pi Red Team Network Implant](https://benjitrapp.github.io/trashpandapaws-network-implant/)
+<!-- benji:end -->
+
+### Contribute
+
+Found a gap in a field note? [Open an issue](https://github.com/the-RaccoonWare/maldev-blog/issues/new) with the page URL and what you expected to see. For an article or a code change, fork the relevant [repository](https://github.com/orgs/the-RaccoonWare/repositories), create a branch and open a pull request. Use synthetic data and include a way to check the result.
+
 <p align="center">
   <a href="https://github.com/BenjiTrapp"><img src="https://raw.githubusercontent.com/the-RaccoonWare/.github/main/mark.gif" width="48" alt="BenjiTrapp on GitHub"></a><br>
   <sub>By <a href="https://github.com/BenjiTrapp">@BenjiTrapp</a> &nbsp;·&nbsp; Stay curious. Eat cake.</sub>
