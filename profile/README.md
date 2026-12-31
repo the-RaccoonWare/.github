@@ -28,9 +28,9 @@ A user joins a privileged group. Five minutes later, the membership list looks n
 ### Recently updated on [RaccoonWare](https://raccoonwa.re/)
 
 <!-- rw:start -->
+- <a href="https://raccoonwa.re/black-teaming/elicitation-tradecraft/">Elicitation Tradecraft for Black Team Engagements</a>
+- <a href="https://raccoonwa.re/black-teaming/sabotage-and-insider-threat/">From OSS Sabotage to Modern Insider Threat</a>
 - <a href="https://raccoonwa.re/black-teaming/physical-access/tailgating/">Tailgating and residual access · One badge, two people</a>
-- <a href="https://raccoonwa.re/black-teaming/badge-and-door/">What a badge event can prove</a>
-- <a href="https://raccoonwa.re/black-teaming/elicitation-at-checkout/">Elicitation in Black Teaming · What does “closed” mean?</a>
 <!-- rw:end -->
 
 ### Latest posts from [Der Benji](https://benjitrapp.github.io/)
