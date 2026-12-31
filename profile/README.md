@@ -28,9 +28,9 @@ A user joins a privileged group. Five minutes later, the membership list looks n
 ### Recently updated on [RaccoonWare](https://raccoonwa.re/)
 
 <!-- rw:start -->
-- <a href="https://raccoonwa.re/Redteaming/methodology/backup-credential-exposure/">Credential Exposure in Backups</a>
-- <a href="https://raccoonwa.re/Redteaming/methodology/runtime-data-integrity/">Runtime Data Manipulation</a>
-- <a href="https://raccoonwa.re/Redteaming/active-directory/ad-adds-group-policy-objects/">Active Directory - Group Policy Objects</a>
+- <a href="https://raccoonwa.re/black-teaming/physical-access/tailgating/">Tailgating and residual access · One badge, two people</a>
+- <a href="https://raccoonwa.re/black-teaming/badge-and-door/">What a badge event can prove</a>
+- <a href="https://raccoonwa.re/black-teaming/elicitation-at-checkout/">Elicitation in Black Teaming · What does “closed” mean?</a>
 <!-- rw:end -->
 
 ### Latest posts from [Der Benji](https://benjitrapp.github.io/)
