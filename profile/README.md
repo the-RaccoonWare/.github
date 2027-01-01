@@ -28,9 +28,9 @@ A user joins a privileged group. Five minutes later, the membership list looks n
 ### Recently updated on [RaccoonWare](https://raccoonwa.re/)
 
 <!-- rw:start -->
-- <a href="https://raccoonwa.re/black-teaming/elicitation-tradecraft/">Elicitation Tradecraft for Black Team Engagements</a>
-- <a href="https://raccoonwa.re/black-teaming/sabotage-and-insider-threat/">From OSS Sabotage to Modern Insider Threat</a>
-- <a href="https://raccoonwa.re/black-teaming/physical-access/tailgating/">Tailgating and residual access · One badge, two people</a>
+- <a href="https://raccoonwa.re/black-teaming/elicitation-tradecraft/">Elicitation Tradecraft for Black Team Engagements | RaccoonWare</a>
+- <a href="https://raccoonwa.re/black-teaming/sabotage-and-insider-threat/">From OSS Sabotage to Modern Insider Threat | RaccoonWare</a>
+- <a href="https://raccoonwa.re/black-teaming/physical-access/tailgating/">Tailgating and residual access · One badge, two people | RaccoonWare</a>
 <!-- rw:end -->
 
 ### Latest posts from [Der Benji](https://benjitrapp.github.io/)
